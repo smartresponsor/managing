@@ -1,5 +1,12 @@
 # CMCP Orchestration Journal
 
+## 2026-11-28 — Host cold-boot remediation (#14)
+
+- Exact base 9e3c2fdecbdaef91555d51f920b812249a53e925; Host b8a240269417a4ef6abd9a0dd3da7052fd9fd22e, production lock 8652d5a02a124141bbd902717f237a2366451f1fc1165f432203ae20dd980f4f. Existing resource policy selected nine controllers: eight matching and one missing Messaging controller. Inventory SHA256 ff88a89c635bf7ac263634be2edd1b5f52c9429518f6e7f6a7c8714e3a444da9.
+- Versioned ManageMessagingCrudController for MessageAdminViewEntity, which is an ORM read-only projection. Renderer recognizes ViewEntity suffix; deterministic source parity regression. Admission guard and runtime generation prohibition unchanged.
+- PHP lint 3/3; focused renderer tests 3/3, 9 assertions. Fresh-cache Host kernel and container lint PASS with Managing source overlay and each of original Locating c5d5c98 and candidate 5c33480. Host configured PHPUnit catalog 62/62, 443 assertions, exit 0, 23 PHPUnit notices and 3 PHPUnit deprecations. Overlay is not a lock repin or physical install acceptance; full standalone Managing tests not run. No production changes or CI claim.
+
+
 ## engine-20260930035606-managing-dbc0e0 — 2026-09-29
 
 ### Baseline and reconnaissance
