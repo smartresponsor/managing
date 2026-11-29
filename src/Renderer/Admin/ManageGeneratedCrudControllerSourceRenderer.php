@@ -104,7 +104,8 @@ PHP;
     {
         $shortName = $this->shortClassName($entityClass);
 
-        return str_ends_with($shortName, 'View') || str_contains($entityClass, '\\ReadModel\\') || str_ends_with($shortName, 'ReadModel');
+        return str_ends_with($shortName, 'View') || str_ends_with($shortName, 'ViewEntity')
+            || str_contains($entityClass, '\\ReadModel\\') || str_ends_with($shortName, 'ReadModel');
     }
 
     private function shortClassName(string $fqcn): string

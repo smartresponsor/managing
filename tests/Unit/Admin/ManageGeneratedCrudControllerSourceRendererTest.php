@@ -26,6 +26,21 @@ final class ManageGeneratedCrudControllerSourceRendererTest extends TestCase
         self::assertStringContainsString('return \\App\\Reporting\\ReadModel\\ReportReadModel::class;', $source);
     }
 
+    public function testMessagingProjectionControllerIsVersionedAndReadOnly(): void
+    {
+        $renderer = new ManageGeneratedCrudControllerSourceRenderer(new ManageCrudResourcePolicy());
+        $source = $renderer->render(
+            'App\\Managing\\Controller\\Crud\\Generated\\ManageMessagingCrudController',
+            'App\\Messaging\\Entity\\Message\\MessageAdminViewEntity',
+            'messaging',
+        );
+        self::assertStringContainsString('protected static function manageIsReadOnly(): bool', $source);
+        self::assertSame(
+            $source,
+            str_replace("\r\n", "\n", (string) file_get_contents(dirname(__DIR__, 3).'/src/Controller/Crud/Generated/ManageMessagingCrudController.php')),
+        );
+    }
+
     public function testItRendersAttachmentMigrationBridgeForConfiguredComponent(): void
     {
         $renderer = new ManageGeneratedCrudControllerSourceRenderer(
